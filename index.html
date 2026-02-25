@@ -3,279 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SATS · Bitcoin Wallet</title>
+    <title>SATS · Web Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="bg-grid"></div>
-    <div class="bg-glow"></div>
-
-    <!-- ── TAB: BITCOIN ─────────────────────────── -->
-    <div class="app-shell" id="tab-bitcoin">
-
-        <nav class="top-nav">
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar">
             <div class="logo">
-                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span>SATS</span>
             </div>
-            <button class="nav-icon-btn" id="settings-btn" title="Settings">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <circle cx="12" cy="12" r="3"/>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                </svg>
-            </button>
-        </nav>
 
-        <!-- Portfolio Card -->
-        <section class="portfolio-card glass-card">
-            <div class="portfolio-top">
-                <span class="label">Total Portfolio</span>
-                <div class="btc-badge">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M11.5 2C6.26 2 2 6.26 2 11.5S6.26 21 11.5 21 21 16.74 21 11.5 16.74 2 11.5 2zm1.19 6.78c.63.16 1.14.64 1.3 1.28.32 1.27-.61 2.43-1.8 2.43H9.5v2h3.5v1h-3.5v1h-1v-1H7v-1h1.5V9h-1.5V8H8.5v-1h1v1h1.5c.29 0 .56.04.81.1l.38-1.1.97.35-.47 1.43z"/>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="bitcoin">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
                     </svg>
-                    BTC
-                </div>
-            </div>
-            <div class="portfolio-value" id="portfolio-value">$0.00</div>
-            <div class="portfolio-sub">
-                <span id="btc-balance">0.00000000 BTC</span>
-                <span id="portfolio-change" class="change-tag">—</span>
-            </div>
-        </section>
-
-        <!-- Price Header -->
-        <section class="price-section">
-            <div class="price-left">
-                <p class="label">Bitcoin · BTC/USD</p>
-                <div id="price-display" class="price-mono">$0.00</div>
-                <p id="price-change" class="price-change-text">Connecting...</p>
-            </div>
-            <div class="price-right">
-                <div class="live-dot-wrap">
-                    <span class="live-dot" id="live-dot"></span>
-                    <span class="live-label" id="live-label">CONNECTING</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chart -->
-        <section class="chart-section glass-card">
-            <div class="chart-filters">
-                <button class="filter-btn active" data-days="1">1D</button>
-                <button class="filter-btn" data-days="7">1W</button>
-                <button class="filter-btn" data-days="30">1M</button>
-                <button class="filter-btn" data-days="365">1Y</button>
-            </div>
-            <div class="chart-wrapper">
-                <canvas id="btcChart"></canvas>
-            </div>
-            <div class="chart-footer">
-                <span id="chart-low" class="chart-stat">Low: —</span>
-                <span id="chart-high" class="chart-stat">High: —</span>
-            </div>
-        </section>
-
-        <!-- Quick Stats -->
-        <section class="stats-row">
-            <div class="stat-pill glass-card">
-                <span class="stat-label">24h Volume</span>
-                <span class="stat-val" id="stat-vol">—</span>
-            </div>
-            <div class="stat-pill glass-card">
-                <span class="stat-label">24h High</span>
-                <span class="stat-val" id="stat-high">—</span>
-            </div>
-            <div class="stat-pill glass-card">
-                <span class="stat-label">24h Low</span>
-                <span class="stat-val" id="stat-low">—</span>
-            </div>
-            <div class="stat-pill glass-card">
-                <span class="stat-label">Network Fee</span>
-                <span class="stat-val" id="stat-fee">—</span>
-            </div>
-        </section>
-
-        <!-- Actions -->
-        <footer class="actions-footer">
-            <button id="buy-btn" class="action-btn buy-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>
-                </svg>
-                Buy
-            </button>
-            <button id="sell-btn" class="action-btn sell-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>
-                </svg>
-                Sell
-            </button>
-            <button id="send-btn" class="action-btn send-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-                Send
-            </button>
-        </footer>
-
-    </div>
-
-    <!-- ── TAB: ASSISTANT ────────────────────────── -->
-    <div class="app-shell hidden" id="tab-assistant">
-
-        <nav class="top-nav">
-            <div class="logo">
-                <svg class="logo-icon" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>SATS</span>
-            </div>
-            <div class="assistant-badge">BETA</div>
-        </nav>
-
-        <div class="assistant-hero">
-            <div class="assistant-avatar">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <path d="M12 2a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z"/>
-                </svg>
-            </div>
-            <h2 class="assistant-title">Personal Assistant</h2>
-            <p class="assistant-sub">Your intelligent Bitcoin companion</p>
-        </div>
-
-        <div class="assistant-features">
-            <div class="feature-row glass-card">
-                <div class="feature-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    Bitcoin
+                </button>
+                <button class="nav-btn" data-tab="assistant">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z"/>
                     </svg>
-                </div>
-                <div class="feature-text">
-                    <span class="feature-title">Transaction Tracking</span>
-                    <span class="feature-desc">Monitor all your BTC activity in one place</span>
-                </div>
-                <span class="feature-tag">Soon</span>
-            </div>
-            <div class="feature-row glass-card">
-                <div class="feature-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <circle cx="12" cy="12" r="10"/>
-                        <path d="M12 8v4l3 3"/>
-                    </svg>
-                </div>
-                <div class="feature-text">
-                    <span class="feature-title">Spending Insights</span>
-                    <span class="feature-desc">Understand your patterns and habits</span>
-                </div>
-                <span class="feature-tag">Soon</span>
-            </div>
-            <div class="feature-row glass-card">
-                <div class="feature-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-                        <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
-                    </svg>
-                </div>
-                <div class="feature-text">
-                    <span class="feature-title">Smart Alerts</span>
-                    <span class="feature-desc">Price targets, fee windows, and more</span>
-                </div>
-                <span class="feature-tag">Soon</span>
-            </div>
-            <div class="feature-row glass-card">
-                <div class="feature-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-                    </svg>
-                </div>
-                <div class="feature-text">
-                    <span class="feature-title">AI Chat</span>
-                    <span class="feature-desc">Ask questions about Bitcoin and your portfolio</span>
-                </div>
-                <span class="feature-tag">Soon</span>
-            </div>
-        </div>
+                    AI Assistant
+                </button>
+            </nav>
+        </aside>
 
-        <div class="assistant-notify glass-card">
-            <p class="notify-text">Get notified when Assistant launches</p>
-            <button class="notify-btn" id="notify-btn">Notify Me</button>
-        </div>
-
-    </div>
-
-    <!-- ── BOTTOM TAB BAR ────────────────────────── -->
-    <nav class="tab-bar">
-        <button class="tab-btn active" data-tab="bitcoin">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.19 6.78c.63.16 1.14.64 1.3 1.28.32 1.27-.61 2.43-1.8 2.43H9.5v2h3.5v1h-3.5v1h-1v-1H7v-1h1.5V9h-1.5V8H8.5v-1h1v1h1.5c.29 0 .56.04.81.1l.38-1.1.97.35-.47 1.43z" fill="currentColor" stroke="none"/>
-            </svg>
-            <span>Bitcoin</span>
-        </button>
-        <button class="tab-btn" data-tab="assistant">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 2a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z"/>
-            </svg>
-            <span>Assistant</span>
-        </button>
-    </nav>
-
-    <!-- ── MODAL ─────────────────────────────────── -->
-    <div class="modal-overlay" id="modal-overlay">
-        <div class="modal" id="modal">
-            <div class="modal-header">
-                <span id="modal-title">Buy Bitcoin</span>
-                <button class="modal-close" id="modal-close">✕</button>
-            </div>
-            <div class="modal-body">
-                <div class="input-group">
-                    <label>Amount (USD)</label>
-                    <div class="input-wrap">
-                        <span class="input-prefix">$</span>
-                        <input type="number" id="usd-amount" placeholder="0.00" min="1">
-                    </div>
-                </div>
-                <div class="modal-equiv">
-                    ≈ <span id="btc-equiv">0.00000000</span> BTC
-                </div>
-                <div class="quick-amounts">
-                    <button class="quick-btn" data-val="50">$50</button>
-                    <button class="quick-btn" data-val="100">$100</button>
-                    <button class="quick-btn" data-val="500">$500</button>
-                    <button class="quick-btn" data-val="1000">$1K</button>
-                </div>
-
-                <!-- Fee selector — only shown for Send -->
-                <div class="fee-section" id="fee-section" style="display:none">
-                    <label class="fee-label">Network Fee Priority</label>
-                    <div class="fee-options" id="fee-options">
-                        <div class="fee-opt active" data-tier="fastest">
-                            <span class="fee-tier">Fast</span>
-                            <span class="fee-val" id="fee-fastest">— sat/vB</span>
-                            <span class="fee-eta">~10 min</span>
-                        </div>
-                        <div class="fee-opt" data-tier="halfHour">
-                            <span class="fee-tier">Normal</span>
-                            <span class="fee-val" id="fee-halfHour">— sat/vB</span>
-                            <span class="fee-eta">~30 min</span>
-                        </div>
-                        <div class="fee-opt" data-tier="hour">
-                            <span class="fee-tier">Slow</span>
-                            <span class="fee-val" id="fee-hour">— sat/vB</span>
-                            <span class="fee-eta">~60 min</span>
+        <main class="main-content">
+            
+            <div id="tab-bitcoin" class="tab-pane active">
+                
+                <header class="content-header">
+                    <div class="header-left">
+                        <p class="subtitle">Bitcoin · BTC/USD</p>
+                        <div class="price-row">
+                            <h1 id="price-display" class="current-price">$0.00</h1>
+                            <span id="price-change" class="price-badge">Connecting...</span>
                         </div>
                     </div>
-                </div>
+                    <div class="header-actions">
+                        <button id="buy-btn" class="action-btn buy">Buy</button>
+                        <button id="sell-btn" class="action-btn sell">Sell</button>
+                        <button id="send-btn" class="action-btn outline">Send</button>
+                    </div>
+                </header>
 
-                <button class="modal-confirm" id="modal-confirm">Confirm</button>
+                <div class="dashboard-grid">
+                    
+                    <div class="chart-container card">
+                        <div class="chart-header">
+                            <div class="chart-filters">
+                                <button class="filter-btn active" data-days="1">1D</button>
+                                <button class="filter-btn" data-days="7">1W</button>
+                                <button class="filter-btn" data-days="30">1M</button>
+                                <button class="filter-btn" data-days="365">1Y</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="btcChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="data-sidebar">
+                        <div class="portfolio-card card">
+                            <h3 class="card-title">Total Portfolio</h3>
+                            <div class="portfolio-value" id="portfolio-value">$0.00</div>
+                            <div class="portfolio-sub" id="btc-balance">0.00000000 BTC</div>
+                        </div>
+
+                        <div class="stats-card card">
+                            <h3 class="card-title">Market Stats</h3>
+                            <ul class="stats-list">
+                                <li><span>24h Volume</span> <strong id="stat-vol">—</strong></li>
+                                <li><span>24h High</span> <strong id="stat-high">—</strong></li>
+                                <li><span>24h Low</span> <strong id="stat-low">—</strong></li>
+                                <li><span>Network Fee</span> <strong id="stat-fee">—</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-        </div>
+
+            <div id="tab-assistant" class="tab-pane">
+                <div class="card ai-welcome-card">
+                    <h2>AI Assistant</h2>
+                    <p>Your intelligent Bitcoin companion is ready to help you analyze charts, track transactions, and understand market trends.</p>
+                    <button class="action-btn outline" style="margin-top: 16px;">Start Conversation</button>
+                </div>
+            </div>
+
+        </main>
     </div>
 
     <script src="script.js"></script>
